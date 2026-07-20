@@ -52,6 +52,22 @@
     return notice;
   }
 
+  function updateNotice(id, { title, body }) {
+    const notices = load(KEYS.notices, []);
+    const notice = notices.find((n) => n.id === id);
+    if (!notice) return null;
+    notice.title = title.trim();
+    notice.body = body.trim();
+    notice.editedAt = Date.now();
+    save(KEYS.notices, notices);
+    return notice;
+  }
+
+  function deleteNotice(id) {
+    const notices = load(KEYS.notices, []).filter((n) => n.id !== id);
+    save(KEYS.notices, notices);
+  }
+
   function addNoticeComment(noticeId, { name, text }) {
     const notices = load(KEYS.notices, []);
     const notice = notices.find((n) => n.id === noticeId);
@@ -88,6 +104,22 @@
     list.push(q);
     save(KEYS.board, list);
     return q;
+  }
+
+  function updateQuestion(id, { title, body }) {
+    const list = load(KEYS.board, []);
+    const q = list.find((item) => item.id === id);
+    if (!q) return null;
+    q.title = title.trim();
+    q.body = body.trim();
+    q.editedAt = Date.now();
+    save(KEYS.board, list);
+    return q;
+  }
+
+  function deleteQuestion(id) {
+    const list = load(KEYS.board, []).filter((item) => item.id !== id);
+    save(KEYS.board, list);
   }
 
   function addQuestionReply(questionId, { name, text }) {
@@ -130,9 +162,13 @@
   window.Store = {
     getNotices,
     addNotice,
+    updateNotice,
+    deleteNotice,
     addNoticeComment,
     getQuestions,
     addQuestion,
+    updateQuestion,
+    deleteQuestion,
     addQuestionReply,
     toggleQuestionResolved,
     getSettings,
