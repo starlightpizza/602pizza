@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>우리반 홈페이지</title>
 <meta name="theme-color" content="#ff8a3d" />
-<meta name="description" content="알림장, 질문 게시판, 피제리아 점수판이 있는 우리반 홈페이지" />
+<meta name="description" content="알림장, 질문 게시판이 있는 우리반 홈페이지" />
 
 <link rel="manifest" href="manifest.json" />
 
@@ -21,13 +21,19 @@
 <body>
   <header class="app-header">
     <h1>🍕 우리반 홈페이지</h1>
-    <button id="notify-btn" class="notify-btn" type="button">🔔 알림 켜기</button>
+    <div class="header-btns">
+      <button id="teacher-btn" class="notify-btn" type="button">🔒 선생님 모드</button>
+      <button id="notify-btn" class="notify-btn" type="button">🔔 알림 켜기</button>
+    </div>
   </header>
 
   <main id="app">
     <!-- 알림장 -->
     <section id="tab-notice" class="tab-panel">
-      <form id="notice-form" class="card form-card">
+      <div id="notice-locked" class="card">
+        <p class="hint">🔒 알림장 쓰기는 선생님만 할 수 있어요. 헤더의 "선생님 모드" 버튼으로 잠금을 해제하세요.</p>
+      </div>
+      <form id="notice-form" class="card form-card hidden">
         <h2>알림장 쓰기</h2>
         <input type="text" id="notice-author" placeholder="작성자 (예: 김선생님)" />
         <input type="text" id="notice-title" placeholder="제목" required />
@@ -48,19 +54,6 @@
       </form>
       <div id="board-list" class="list"></div>
     </section>
-
-    <!-- 피제리아 점수판 -->
-    <section id="tab-pizza" class="tab-panel hidden">
-      <div class="card">
-        <h2>🍕 우리반 피제리아 점수판</h2>
-        <p class="hint">모둠이 점수를 모으면 피자 조각이 채워져요. 8조각을 모으면 피자 한 판 완성!</p>
-      </div>
-      <div id="pizza-list" class="pizza-grid"></div>
-      <form id="team-form" class="card form-card">
-        <input type="text" id="team-name" placeholder="새 모둠 이름 (예: 5모둠)" />
-        <button type="submit">모둠 추가</button>
-      </form>
-    </section>
   </main>
 
   <nav class="tab-bar">
@@ -70,12 +63,24 @@
     <button class="tab-btn" data-tab="board">
       <span class="tab-icon">💬</span><span>질문게시판</span>
     </button>
-    <button class="tab-btn" data-tab="pizza">
-      <span class="tab-icon">🍕</span><span>피제리아</span>
-    </button>
+    <a class="tab-btn" href="https://script.google.com/macros/s/AKfycbw6rHsxHsr3JJWrR5uzPviV5E3HIekDt2108-Jgwk3HrBSzA_dYC_ACyrShON7dAu1s/exec" target="_blank" rel="noopener">
+      <span class="tab-icon">🍕</span><span>피제리아 ↗</span>
+    </a>
   </nav>
 
   <div id="toast" class="toast hidden"></div>
+
+  <div id="pin-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>🔒 선생님 모드</h3>
+      <p class="hint">암호를 입력하세요</p>
+      <input type="password" id="pin-input" inputmode="numeric" placeholder="암호" />
+      <div class="modal-btns">
+        <button id="pin-cancel" type="button" class="secondary">취소</button>
+        <button id="pin-confirm" type="button">확인</button>
+      </div>
+    </div>
+  </div>
 
   <script src="config.js"></script>
   <script src="store.js"></script>

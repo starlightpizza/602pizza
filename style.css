@@ -27,6 +27,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 14px 16px;
   background: var(--orange);
   color: white;
@@ -35,6 +37,13 @@ body {
 .app-header h1 {
   font-size: 18px;
   margin: 0;
+}
+
+.header-btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .notify-btn {
@@ -183,54 +192,6 @@ body {
   color: var(--muted);
 }
 
-/* 피제리아 */
-.pizza-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pizza-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.pizza-svg { flex: 0 0 72px; width: 72px; height: 72px; }
-
-.pizza-info { flex: 1; }
-.pizza-name { font-weight: 700; font-size: 15px; }
-.pizza-points { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-.pizza-controls {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-.pizza-controls button {
-  border: none;
-  border-radius: 8px;
-  width: 30px;
-  height: 30px;
-  font-size: 16px;
-  font-weight: 700;
-  background: #fdeee3;
-  color: var(--orange-dark);
-}
-.pizza-controls button.minus { background: #f1f1f1; color: #888; }
-.pizza-controls .del {
-  margin-left: auto;
-  background: none;
-  color: var(--muted);
-  font-size: 12px;
-  width: auto;
-  padding: 0 6px;
-}
-
 .tab-bar {
   position: fixed;
   bottom: 0;
@@ -253,6 +214,7 @@ body {
   padding: 6px 0;
   font-size: 11px;
   color: var(--muted);
+  text-decoration: none;
 }
 .tab-btn.active { color: var(--orange-dark); font-weight: 700; }
 .tab-icon { font-size: 20px; }
@@ -271,3 +233,54 @@ body {
   transition: opacity 0.2s;
 }
 .toast.hidden { opacity: 0; pointer-events: none; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 44, 34, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal-box {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 300px;
+}
+.modal-box h3 { margin: 0 0 4px; font-size: 16px; }
+.modal-box input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.modal-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.modal-btns button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--orange);
+  color: white;
+}
+.modal-btns button.secondary {
+  background: #f1e4d2;
+  color: var(--text);
+}

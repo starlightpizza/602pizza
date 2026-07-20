@@ -5,7 +5,6 @@
   const KEYS = {
     notices: "ourclass.notices",
     board: "ourclass.board",
-    pizza: "ourclass.pizza",
     settings: "ourclass.settings"
   };
 
@@ -116,47 +115,9 @@
     return q;
   }
 
-  // ---------- 피제리아 점수판 ----------
-  const SLICES_PER_PIZZA = 8;
-  const DEFAULT_TEAMS = ["1모둠", "2모둠", "3모둠", "4모둠"];
-
-  function getPizzaBoard() {
-    let board = load(KEYS.pizza, null);
-    if (!board) {
-      board = {
-        teams: DEFAULT_TEAMS.map((name) => ({ id: uid(), name, points: 0 }))
-      };
-      save(KEYS.pizza, board);
-    }
-    return board;
-  }
-
-  function addPizzaPoint(teamId, delta) {
-    const board = getPizzaBoard();
-    const team = board.teams.find((t) => t.id === teamId);
-    if (!team) return null;
-    team.points = Math.max(0, team.points + delta);
-    save(KEYS.pizza, board);
-    return team;
-  }
-
-  function addTeam(name) {
-    const board = getPizzaBoard();
-    const team = { id: uid(), name: name.trim(), points: 0 };
-    board.teams.push(team);
-    save(KEYS.pizza, board);
-    return team;
-  }
-
-  function removeTeam(teamId) {
-    const board = getPizzaBoard();
-    board.teams = board.teams.filter((t) => t.id !== teamId);
-    save(KEYS.pizza, board);
-  }
-
   // ---------- 설정 ----------
   function getSettings() {
-    return load(KEYS.settings, { myName: "", pushEnabled: false });
+    return load(KEYS.settings, { myName: "", pushEnabled: false, teacherUnlocked: false });
   }
 
   function saveSettings(patch) {
@@ -167,7 +128,6 @@
   }
 
   window.Store = {
-    SLICES_PER_PIZZA,
     getNotices,
     addNotice,
     addNoticeComment,
@@ -175,10 +135,6 @@
     addQuestion,
     addQuestionReply,
     toggleQuestionResolved,
-    getPizzaBoard,
-    addPizzaPoint,
-    addTeam,
-    removeTeam,
     getSettings,
     saveSettings
   };

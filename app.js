@@ -21,11 +21,10 @@
   }
 
   // ---------- 탭 전환 ----------
-  const tabButtons = document.querySelectorAll(".tab-btn");
+  const tabButtons = document.querySelectorAll(".tab-btn[data-tab]");
   const panels = {
     notice: document.getElementById("tab-notice"),
-    board: document.getElementById("tab-board"),
-    pizza: document.getElementById("tab-pizza")
+    board: document.getElementById("tab-board")
   };
 
   function switchTab(name) {
@@ -76,8 +75,66 @@
 
   refreshNotifyBtn();
 
-  // ---------- 알림장 ----------
+  // ---------- 선생님 모드 ----------
+  const teacherBtn = document.getElementById("teacher-btn");
   const noticeForm = document.getElementById("notice-form");
+  const noticeLocked = document.getElementById("notice-locked");
+  const pinModal = document.getElementById("pin-modal");
+  const pinInput = document.getElementById("pin-input");
+  const pinConfirm = document.getElementById("pin-confirm");
+  const pinCancel = document.getElementById("pin-cancel");
+
+  function refreshTeacherGate() {
+    const unlocked = Store.getSettings().teacherUnlocked;
+    noticeForm.classList.toggle("hidden", !unlocked);
+    noticeLocked.classList.toggle("hidden", unlocked);
+    teacherBtn.textContent = unlocked ? "🔓 선생님 모드 켜짐" : "🔒 선생님 모드";
+  }
+
+  function openPinModal() {
+    pinInput.value = "";
+    pinModal.classList.remove("hidden");
+    pinInput.focus();
+  }
+
+  function closePinModal() {
+    pinModal.classList.add("hidden");
+    pinInput.value = "";
+  }
+
+  function submitPin() {
+    if (pinInput.value === (window.APP_CONFIG && window.APP_CONFIG.TEACHER_PIN)) {
+      Store.saveSettings({ teacherUnlocked: true });
+      toast("선생님 모드가 켜졌어요.");
+      closePinModal();
+      refreshTeacherGate();
+    } else {
+      toast("암호가 틀렸어요.");
+      pinInput.value = "";
+      pinInput.focus();
+    }
+  }
+
+  teacherBtn.addEventListener("click", () => {
+    const unlocked = Store.getSettings().teacherUnlocked;
+    if (unlocked) {
+      Store.saveSettings({ teacherUnlocked: false });
+      toast("선생님 모드를 껐어요.");
+      refreshTeacherGate();
+    } else {
+      openPinModal();
+    }
+  });
+
+  pinConfirm.addEventListener("click", submitPin);
+  pinCancel.addEventListener("click", closePinModal);
+  pinInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") submitPin();
+  });
+
+  refreshTeacherGate();
+
+  // ---------- 알림장 ----------
   const noticeList = document.getElementById("notice-list");
 
   function escapeHtml(str) {
@@ -209,66 +266,7 @@
     renderBoard();
   });
 
-  // ---------- 피제리아 점수판 ----------
-  const pizzaList = document.getElementById("pizza-list");
-  const teamForm = document.getElementById("team-form");
-  const SLICES = Store.SLICES_PER_PIZZA;
-
-  function pizzaSvg(points) {
-    const pizzaCount = Math.floor(points / SLICES);
-    const filled = points % SLICES;
-    const deg = (filled / SLICES) * 360;
-    const style = filled === 0
-      ? "background:#f1e4d2;"
-      : `background: conic-gradient(#ffb454 0deg ${deg}deg, #f1e4d2 ${deg}deg 360deg);`;
-    return `
-      <div class="pizza-svg" style="border-radius:50%;${style} border:3px solid #e8712a; position:relative;">
-        ${pizzaCount > 0 ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#7a3b0f;background:rgba(255,255,255,.6);border-radius:50%;">🍕×${pizzaCount}</div>` : ""}
-      </div>`;
-  }
-
-  function renderPizza() {
-    const board = Store.getPizzaBoard();
-    pizzaList.innerHTML = board.teams.map((t) => {
-      const filled = t.points % SLICES;
-      return `
-      <div class="pizza-card" data-team-id="${t.id}">
-        ${pizzaSvg(t.points)}
-        <div class="pizza-info">
-          <div class="pizza-name">${escapeHtml(t.name)}</div>
-          <div class="pizza-points">${t.points}점 · 조각 ${filled}/${SLICES}</div>
-          <div class="pizza-controls">
-            <button class="minus" data-action="minus">−</button>
-            <button class="plus" data-action="plus">+</button>
-            <button class="del" data-action="del">삭제</button>
-          </div>
-        </div>
-      </div>`;
-    }).join("");
-  }
-
-  pizzaList.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-action]");
-    if (!btn) return;
-    const card = e.target.closest(".pizza-card");
-    const teamId = card.dataset.teamId;
-    if (btn.dataset.action === "plus") Store.addPizzaPoint(teamId, 1);
-    if (btn.dataset.action === "minus") Store.addPizzaPoint(teamId, -1);
-    if (btn.dataset.action === "del") Store.removeTeam(teamId);
-    renderPizza();
-  });
-
-  teamForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("team-name");
-    if (!input.value.trim()) return;
-    Store.addTeam(input.value);
-    input.value = "";
-    renderPizza();
-  });
-
   // ---------- 초기 렌더 ----------
   renderNotices();
   renderBoard();
-  renderPizza();
 })();

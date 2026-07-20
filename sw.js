@@ -1,5 +1,5 @@
 // 서비스 워커: 앱 셸 캐싱(오프라인 지원) + 실제 Push API 이벤트 처리
-const CACHE_NAME = "ourclass-shell-v1";
+const CACHE_NAME = "ourclass-shell-v4";
 const APP_SHELL = [
   "./",
   "index.html",

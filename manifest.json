@@ -1,7 +1,7 @@
 {
   "name": "우리반 홈페이지",
   "short_name": "우리반",
-  "description": "알림장, 질문 게시판, 피제리아 점수판이 있는 우리반 홈페이지",
+  "description": "알림장, 질문 게시판이 있는 우리반 홈페이지",
   "id": "./",
   "start_url": "./index.html",
   "scope": "./",
@@ -49,12 +49,6 @@
       "name": "질문 게시판",
       "short_name": "질문",
       "url": "./index.html?tab=board",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "피제리아 점수판",
-      "short_name": "피자점수",
-      "url": "./index.html?tab=pizza",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]
